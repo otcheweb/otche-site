@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHRINE — otche.</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #101116;
+            color: #e5e5e9;
+            font-family: Arial, sans-serif;
+        }
+
+        #snow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        header {
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            text-decoration: none;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: -2px;
+        }
+
+        .back {
+            color: #999ba8;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            transition: 0.3s;
+        }
+
+        .back:hover {
+            color: white;
+        }
+
+        .album {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 40px;
+        }
+
+        .label {
+            color: #777987;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-bottom: 35px;
+        }
+
+        .cover {
+            width: 100%;
+            display: block;
+            max-width: 750px;
+            margin: 0 auto;
+            filter: brightness(0.9);
+        }
+
+        .title {
+            text-align: center;
+            font-size: clamp(55px, 10vw, 110px);
+            font-weight: 400;
+            letter-spacing: 12px;
+            margin-top: 45px;
+        }
+
+        .year {
+            text-align: center;
+            color: #777987;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-top: 15px;
+        }
+
+        .description {
+            max-width: 650px;
+            margin: 110px auto;
+            text-align: center;
+        }
+
+        .description h2,
+        .tracklist h2 {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 5px;
+            color: #999ba8;
+            margin-bottom: 30px;
+        }
+
+        .description p {
+            color: #aaaab5;
+            line-height: 2;
+            font-size: 15px;
+        }
+
+        .tracklist {
+            max-width: 750px;
+            margin: 0 auto 120px;
+        }
+
+        .track {
+            display: flex;
+            gap: 25px;
+            padding: 20px 0;
+            border-bottom: 1px solid #292a33;
+            font-size: 14px;
+            color: #c5c5ce;
+            transition: 0.3s;
+        }
+
+        .track:hover {
+            color: white;
+            padding-left: 10px;
+        }
+
+        .number {
+            color: #686a78;
+            min-width: 20px;
+            font-size: 11px;
+        }
+
+        .special {
+            font-style: italic;
+            color: #888998;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid #252630;
+            color: #626472;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+.history {
+    max-width: 850px;
+    margin: 100px auto;
+    padding: 0 25px;
+}
+
+.history-item {
+    border-top: 1px solid #292a33;
+    border-bottom: 1px solid #292a33;
+}
+
+.history-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    color: #c5c5ce;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.history-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.history-item summary::after {
+    content: "+";
+    color: #888998;
+    font-size: 20px;
+}
+
+.history-item[open] summary::after {
+    content: "−";
+}
+
+.history-content {
+    padding: 20px 0 45px;
+}
+
+.history-content img {
+    width: 100%;
+    display: block;
+    margin-bottom: 30px;
+    filter: brightness(0.85);
+}
+
+.history-content p {
+    color: #aaaab5;
+    line-height: 2;
+    font-size: 14px;
+}
+
+        @media (max-width: 600px) {
+            .album {
+                padding: 0 22px;
+                margin-top: 45px;
+            }
+
+            .title {
+                letter-spacing: 6px;
+            }
+
+            .description {
+                margin: 80px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="snow"></canvas>
+
+<header>
+    <a href="index.html" class="logo">otche.</a>
+
+    <a href="index.html" class="back">
+        ← BACK TO HOME
+    </a>
+</header>
+
+<main>
+
+    <section class="album">
+
+        <p class="label">AN ALBUM BY OTCHE.</p>
+
+        <img
+            src="images/shrine-cover.webp.png"
+            alt="SHRINE album cover"
+            class="cover"
+        >
+
+        <h1 class="title">SHRINE</h1>
+
+        <p class="year">
+            2026 · NINE TRACKS · ONE WINTER
+        </p>
+
+    </section>
+
+    <section class="description">
+
+        <h2>ABOUT THE ALBUM</h2>
+
+        <p>
+            Некоторые истории невозможно рассказать
+            за одну песню.
+            <br>
+            SHRINE — это отдельный мир,
+            который ещё продолжает создаваться.
+        </p>
+
+    </section>
+
+    <section class="tracklist">
+
+        <h2>TRACKLIST</h2>
+
+        <div class="track">
+            <span class="number">01</span>
+            <span class="special">попробуй бросить (intro)</span>
+        </div>
+
+        <div class="track">
+            <span class="number">02</span>
+            <span>в этом мире нет покоя</span>
+        </div>
+
+        <div class="track">
+            <span class="number">03</span>
+            <span>туда, где обитали вампиры</span>
+        </div>
+
+        <div class="track">
+            <span class="number">04</span>
+            <span>где закрывали солнце облака осенние</span>
+        </div>
+
+        <div class="track">
+            <span class="number">05</span>
+            <span>назло?</span>
+        </div>
+
+        <div class="track">
+            <span class="number">06</span>
+            <span>паранойя, даже когда меня двоя</span>
+        </div>
+
+        <div class="track">
+            <span class="number">07</span>
+            <span>обучение тройному заднему сальто</span>
+        </div>
+
+        <div class="track">
+            <span class="number">08</span>
+            <span>я найду себя в сугробах</span>
+        </div>
+
+        <div class="track">
+            <span class="number">09</span>
+            <span class="special">вечная зима.. (outro)</span>
+        </div>
+
+    </section>
+
+<section class="history">
+
+    <p class="label">THE STORY BEHIND SHRINE</p>
+
+    <details class="history-item">
+        <summary>01 — ПЕРВАЯ ОБЛОЖКА</summary>
+
+        <div class="history-content">
+
+            <img
+                src="images/shrine-first-cover.webp"
+                alt="Первая задумка обложки SHRINE"
+            >
+
+            <p>
+                Изначально SHRINE должен был выглядеть именно так.
+                <br><br>
+                Тёмное небо, тяжёлые облака и тонкая полоса
+                закатного света на горизонте.
+                <br><br>
+                Это была первая визуальная идея альбома.
+                Позже концепция изменилась, но эта фотография
+                осталась частью истории SHRINE.
+            </p>
+
+        </div>
+    </details>
+
+</section>
+
+</main>
+
+<footer>
+    OTCHE. — 2026
+    <br><br>
+    THANK YOU FOR BEING HERE.
+</footer>
+
+<script>
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let flakes = [];
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+for (let i = 0; i < 100; i++) {
+    flakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() * 2.5 + 0.5,
+        speed: Math.random() * 1.2 + 0.3,
+        drift: Math.random() * 0.6 - 0.3,
+        opacity: Math.random() * 0.6 + 0.2
+    });
+}
+
+function animateSnow() {
+    ctx.clearRect(0, 0, width, height);
+
+    flakes.forEach(flake => {
+        ctx.beginPath();
+        ctx.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(230,235,255,${flake.opacity})`;
+        ctx.fill();
+
+        flake.y += flake.speed;
+        flake.x += flake.drift;
+
+        if (flake.y > height) {
+            flake.y = -5;
+            flake.x = Math.random() * width;
+        }
+
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+    });
+
+    requestAnimationFrame(animateSnow);
+}
+
+animateSnow();
+</script>
+
+</body>
+</html>
